@@ -1168,3 +1168,18 @@ tools/                 run_checks.sh, bench_sim.gd, bench_hull.gd, capture_scree
 ```
 
 Also: [`CHANGELOG.md`](CHANGELOG.md), [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md).
+
+## Stack
+
+- Godot 4, GDScript
+- Unit tests in `tests/unit/` (celestial mechanics, locations and more)
+- Audio from the attributed packs listed in `data/ATTRIBUTION.md`
+
+<!-- tbj:license:start · managed by tbj-brand — edits inside are overwritten -->
+## License
+
+This project is dual licensed.
+
+- **Community Edition** — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
+- **Commercial License** — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+<!-- tbj:license:end -->
