@@ -6,3 +6,5 @@
 *.tmp
 # Exports
 /build/
+# Google Drive / Windows folder metadata, never commit
+desktop.ini
