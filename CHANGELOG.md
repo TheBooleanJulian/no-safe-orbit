@@ -10,6 +10,14 @@ sits under [Unreleased]. `application/config/version` in `project.godot`
 
 ## [Unreleased]
 
+### Added
+- **Dev notes (development builds only)**: F12 grabs the frame, pauses and
+  opens a note panel; Send saves `.devnotes/<id>.png` + `.json` (note,
+  scene, location, player state, version, git commit, recent errors) for
+  the `/devnotes` Claude Code command, which fixes each note in its own
+  commit. Lives in `dev/`, excluded from every export preset; the checks
+  now fail if it ever ends up in an exported pack.
+
 ## [0.18.0] — 2026-10-23 — Milestone 16: the solar system
 
 ### Milestone 16 — the solar system (2026-10-23)

@@ -209,11 +209,21 @@ static func get_profile() -> PlayerProfile:
 	return profile
 
 
+## Development builds only: the F12 dev-notes panel. dev/ is excluded from
+## every export preset, so in an exported game the file is never there.
+static func attach_dev_notes(tree: SceneTree) -> void:
+	const DEV_NOTES := "res://dev/dev_notes.gd"
+	if OS.is_debug_build() and DisplayServer.get_name() != "headless" \
+			and ResourceLoader.exists(DEV_NOTES) and not tree.root.has_node(^"DevNotes"):
+		tree.root.add_child.call_deferred((load(DEV_NOTES) as GDScript).new())
+
+
 func _ready() -> void:
 	GameLog.hold(true)
 	InputBindings.apply_saved()
 	DisplaySettings.apply_saved()
 	GameSettings.apply(get_tree())
+	attach_dev_notes(get_tree())
 	settings = SettingsMenu.attach(self, true)
 	gangways.name = "Gangways"
 	add_child(gangways)
