@@ -8,3 +8,5 @@
 /build/
 # Google Drive / Windows folder metadata, never commit
 desktop.ini
+# In-game dev notes (F12, development builds only): screenshots + notes
+.devnotes/

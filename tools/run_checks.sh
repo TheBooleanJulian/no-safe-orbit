@@ -46,6 +46,9 @@ run_step boot_main "$GODOT" --headless --path . --quit-after 600 -- --profile=us
 mkdir -p build/export
 run_step export    "$GODOT" --headless --path . --export-pack "Windows Desktop" build/export/NoSafeOrbit.pck
 run_step pck_boot  "$GODOT" --headless --main-pack build/export/NoSafeOrbit.pck --quit-after 300 -- --profile=user://check_boot_profile.json
+# From build/export: run in the project folder, res:// falls back to the
+# files on disk and would "find" excluded files.
+run_step pck_dev   bash -c 'cd build/export && "$0" --headless --main-pack NoSafeOrbit.pck -s res://tools/check_pck_excludes.gd' "$GODOT"
 if ! grep -q "Orbital sandbox ready" "$LOG_DIR/pck_boot.log"; then
 	echo "✗ pck_boot did not reach the flight scene"
 	status=1

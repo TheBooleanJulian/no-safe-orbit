@@ -131,6 +131,7 @@ func _ready() -> void:
 	InputBindings.apply_saved()
 	DisplaySettings.apply_saved()
 	GameSettings.apply(get_tree())
+	Main.attach_dev_notes(get_tree())
 	theme = CyberTheme.build_theme()
 	var catalog := ConstructionCatalog.default_catalog()
 	profile = Main.get_profile()
