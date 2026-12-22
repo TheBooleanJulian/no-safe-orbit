@@ -99,9 +99,11 @@ func _ready() -> void:
 	status.add_theme_color_override("font_color", CyberTheme.TEXT_DIM)
 	foot.add_child(status)
 	foot.add_child(_button("Dev support ↗", open_dev_support, CyberTheme.AMBER))
-	var quit := _button("Quit to desktop", quit_game, CyberTheme.RED)
-	quit.name = "Quit"
-	foot.add_child(quit)
+	# A browser tab has no desktop to quit to (quit() would freeze the page).
+	if not OS.has_feature("web"):
+		var quit := _button("Quit to desktop", quit_game, CyberTheme.RED)
+		quit.name = "Quit"
+		foot.add_child(quit)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -292,17 +294,28 @@ func _build_save() -> void:
 	page.add_child(_save_label)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", CyberTheme.SPACE_S)
-	row.add_child(_button("Open the save folder", func() -> void:
-		OS.shell_open(ProjectSettings.globalize_path(PlayerProfile.path.get_base_dir()))))
+	# In a browser user:// is IndexedDB inside the virtual filesystem: there is
+	# no folder to open (globalize_path gives a /userfs/ URL that 404s), but
+	# backing up still works.
+	var web := OS.has_feature("web")
+	if not web:
+		row.add_child(_button("Open the save folder", func() -> void:
+			OS.shell_open(ProjectSettings.globalize_path(PlayerProfile.path.get_base_dir()))))
 	var backup := _button("Back up now", func() -> void:
 		var to := PlayerProfile.backup_copy()
-		status.text = "Backed up to %s" % ProjectSettings.globalize_path(to) if to != "" else "Nothing saved yet to back up"
+		if to == "":
+			status.text = "Nothing saved yet to back up"
+		elif web:
+			status.text = "Backed up in this browser's storage"
+		else:
+			status.text = "Backed up to %s" % ProjectSettings.globalize_path(to)
 		_refresh_tab(), CyberTheme.AMBER)
 	backup.name = "BackUp"
 	row.add_child(backup)
-	row.add_child(_button("Open the backups", func() -> void:
-		DirAccess.make_dir_recursive_absolute(PlayerProfile.backup_dir())
-		OS.shell_open(ProjectSettings.globalize_path(PlayerProfile.backup_dir()))))
+	if not web:
+		row.add_child(_button("Open the backups", func() -> void:
+			DirAccess.make_dir_recursive_absolute(PlayerProfile.backup_dir())
+			OS.shell_open(ProjectSettings.globalize_path(PlayerProfile.backup_dir()))))
 	page.add_child(row)
 
 
@@ -419,8 +432,11 @@ static func about_text() -> String:
 static func save_text(file_path: String) -> String:
 	var lines := PackedStringArray()
 	var exists := FileAccess.file_exists(file_path)
+	# On the web, user:// lives in the browser's IndexedDB: show that instead of
+	# the virtual /userfs/ path.
+	var where := "this browser's storage (IndexedDB)" if OS.has_feature("web") else ""
 	lines.append(CyberTheme.tint("PROFILE", CyberTheme.AMBER))
-	lines.append("File        %s" % ProjectSettings.globalize_path(file_path))
+	lines.append("File        %s" % (where if where != "" else ProjectSettings.globalize_path(file_path)))
 	if exists:
 		var f := FileAccess.open(file_path, FileAccess.READ)
 		var size := f.get_length() if f != null else 0
@@ -434,11 +450,11 @@ static func save_text(file_path: String) -> String:
 		if FileAccess.file_exists(file_path + PlayerProfile.BACKUP_SUFFIX) else "none yet"))
 	var dir := PlayerProfile.backup_dir(file_path)
 	var copies := DirAccess.get_files_at(dir).size() if DirAccess.dir_exists_absolute(dir) else 0
-	lines.append("Your copies %d in %s (Back up now adds one)" % [copies, ProjectSettings.globalize_path(dir)])
+	lines.append("Your copies %d in %s (Back up now adds one)" % [copies, where if where != "" else ProjectSettings.globalize_path(dir)])
 	lines.append("")
 	lines.append(CyberTheme.tint("ALSO SAVED", CyberTheme.AMBER))
-	lines.append("Designs     %s" % ProjectSettings.globalize_path(BlueprintIO.USER_DIR))
-	lines.append("Settings    %s (window, UI scale, graphics, volumes, key bindings)" % ProjectSettings.globalize_path(DisplaySettings.SAVE_PATH))
+	lines.append("Designs     %s" % (where if where != "" else ProjectSettings.globalize_path(BlueprintIO.USER_DIR)))
+	lines.append("Settings    %s (window, UI scale, graphics, volumes, key bindings)" % (where if where != "" else ProjectSettings.globalize_path(DisplaySettings.SAVE_PATH)))
 	lines.append("")
 	lines.append(CyberTheme.tint("The game saves on its own: after every sortie and every change at the station.", CyberTheme.TEXT_DIM))
 	return "[code]%s[/code]" % "\n".join(lines).replace("[code]", "")
