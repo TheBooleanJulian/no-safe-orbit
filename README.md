@@ -179,6 +179,16 @@ both Steam depots with `THIRD_PARTY_NOTICES.txt` (credits and the Godot
 licences, also in game under F1 → Credits & licences). The Steamworks
 steps, store-page text and art sizes are in [`docs/STEAM.md`](docs/STEAM.md).
 
+## Web build (browser)
+
+The project also exports to Web (single-threaded, WebGL 2 / Compatibility).
+```bash
+GODOT=/path/to/godot bash tools/web_export.sh   # writes build/web/
+```
+It is **not deployed yet**. Build notes, local testing, the first browser pass
+and the remaining gaps (web font glyphs, Earth colour under Compatibility,
+Firefox/Safari/touch untested) are in [`docs/WEB.md`](docs/WEB.md).
+
 ## Controls (rebind in game with F1; saved per user)
 
 | Action | Keyboard / mouse | Gamepad |

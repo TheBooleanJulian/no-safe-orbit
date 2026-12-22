@@ -15,6 +15,13 @@ tabulated, with their consequences, in [`docs/ARCHITECTURE.md`](docs/ARCHITECTUR
   development machine**: Godot's export templates aren't installed there.
   The data pack is exported and booted on every check run; see
   `docs/STEAM.md` §3.
+- **The Web build is experimental and not deployed**: first local pass on
+  Chromium only (2026-12-22, see [`docs/WEB.md`](docs/WEB.md)). Browsers have
+  no system fonts, so the UI's symbol glyphs show as boxes in parts of the
+  HUD, overview legend and shipyard until fonts are bundled; Earth looks
+  greener under the Compatibility renderer; not tested on Firefox, Safari,
+  phones/touch or in large fights; saves are per-browser IndexedDB and there
+  is no profile download yet.
 - **No application icon yet** (the Godot default is used); see
   `docs/STEAM.md` §6.
 - **Derelicts are new** (Milestone 14): the yields, decay and how many are
