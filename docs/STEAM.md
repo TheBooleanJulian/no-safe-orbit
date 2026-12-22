@@ -68,8 +68,8 @@ decision. Steam itself works without it — the overlay, Steam Input, Cloud
 ## 3. Build and upload
 
 One-off: install Godot's export templates for 4.7.2 (Editor → Manage
-Export Templates → Download and Install). They are not installed on the
-development machine yet, so the executables themselves have not been
+Export Templates → Download and Install). The desktop export templates are not
+installed on the development machine yet, so the executables themselves have not been
 exported or launched here — only the data pack, which `tools/run_checks.sh`
 exports and boots on every run.
 

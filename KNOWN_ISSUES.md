@@ -12,7 +12,7 @@ tabulated, with their consequences, in [`docs/ARCHITECTURE.md`](docs/ARCHITECTUR
 - **Fires, coolant loops and named crew are new** and covered by tests,
   not yet by play.
 - **The release executables have not been exported or launched on the
-  development machine**: Godot's export templates aren't installed there.
+  development machine**: Godot's desktop export templates aren't installed there.
   The data pack is exported and booted on every check run; see
   `docs/STEAM.md` §3.
 - **The Web build is experimental and not deployed**: first local pass on
@@ -233,8 +233,8 @@ rare part · Earth texture 5400 × 2700.
   Marble composite, with procedural detail on top; from 400 km straight down
   the ground is still a little soft. Clouds are procedural. The Compatibility
   (OpenGL) renderer shows Earth slightly more saturated than Forward+.
-- **Full Windows .exe export is unverified**: export templates aren't installed
-  on the development machine. The data export is verified — every check run
+- **Full Windows .exe export is unverified**: desktop export templates aren't
+  installed on the development machine. The data export is verified — every check run
   packs the project with the Windows preset and boots the game from the pack.
 - If an export fails to find a newly added resource, delete its stale copy
   under `.godot/exported/` and export again.
