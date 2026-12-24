@@ -10,6 +10,8 @@ sits under [Unreleased]. `application/config/version` in `project.godot`
 
 ## [Unreleased]
 
+## [0.19.0] — 2026-12-24 — Main menu and startup logo
+
 ### Added
 - **Main menu**: the game opens with the TheBooleanJulian logo (any key skips
   it), then Continue (the station), Quick sortie, New game, Settings, News,
