@@ -22,6 +22,8 @@ rm -rf "$OUT/windows" "$OUT/linux" "$OUT/scripts"
 mkdir -p "$OUT/windows" "$OUT/linux" "$OUT/scripts" "$OUT/output"
 
 TEMPLATES_HINT="are the export templates for this Godot version installed? (Editor → Manage Export Templates)"
+# The commit the main menu shows.
+git rev-parse --short HEAD >build_commit.txt
 "$GODOT" --headless --path . --export-release "Windows Desktop" "$OUT/windows/NoSafeOrbit.exe" \
 	|| { echo "✗ Windows export failed — $TEMPLATES_HINT"; exit 1; }
 "$GODOT" --headless --path . --export-release "Linux" "$OUT/linux/NoSafeOrbit.x86_64" \

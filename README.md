@@ -24,6 +24,8 @@ mouse aim. See [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Screenshots
 
+![The main menu: the frigate under thrust over Earth](docs/screenshots/menu.jpg)
+
 | | |
 |---|---|
 | ![Flight HUD in a 400 km orbit, a contact 2.5 km out](docs/screenshots/flight.jpg) | ![Gunnery: the hit cam replays a round through the enemy hull](docs/screenshots/gunnery.jpg) |
@@ -167,6 +169,11 @@ Open the folder in Godot 4.7.2 and press F5, or from a terminal:
 godot --path .
 ```
 
+The game opens with the logo and the main menu (`scenes/menu/`). To go straight
+to flight, run `godot --path . res://scenes/main/main.tscn`. The menu's backdrop
+is drawn from the game by `tools/capture_menu.gd`. `addons/tbj_splash/` is a copy
+from `thebooleanjulian-games/splash`: change it there, not here.
+
 The interface is laid out for 1600 × 900 and scales with the window (down
 to the Steam Deck's 1280 × 800, up to 4K). F11 switches fullscreen and is
 remembered in `user://settings.cfg`.
@@ -174,7 +181,7 @@ remembered in `user://settings.cfg`.
 ## Releases (Steam)
 
 Published by **TheBooleanJulian**. Windows and Linux export presets carry
-the publisher and the version (`0.18.0`, see [CHANGELOG](CHANGELOG.md) for the scheme); `tools/steam_export.sh` builds
+the publisher and the version (`0.19.0`, see [CHANGELOG](CHANGELOG.md) for the scheme); `tools/steam_export.sh` builds
 both Steam depots with `THIRD_PARTY_NOTICES.txt` (credits and the Godot
 licences, also in game under F1 → Credits & licences). The Steamworks
 steps, store-page text and art sizes are in [`docs/STEAM.md`](docs/STEAM.md).
@@ -1119,8 +1126,10 @@ repair and refit → relaunch), boarding (`smoke_boarding.gd`) and the air
 wing (`smoke_wing.gd`), a three-ship encounter (`smoke_encounter.gd`:
 selection, roles, salvos, salvaging a non-lead contact, policy, manual
 override), artifact surveys (`smoke_survey.gd`: the ISS, Voyager 1 about
-the Sun), a 600-frame boot of the main scene, a `.pck`
-export and a boot from it. Smoke tests use a throwaway profile, never your
+the Sun), the logo and main menu (`smoke_menu.gd`: new game, back to the menu,
+continue, starting over), a 600-frame boot of the main scene, a `.pck`
+export and boots from it to the menu and to flight, and a check that the exported pack has no
+development-only files (`tools/check_pck_excludes.gd`). Smoke tests use a throwaway profile, never your
 save. The script fails on any test failure **and** on any Godot `ERROR:` /
 `SCRIPT ERROR` in the logs. Logs: `build/check-logs/`.
 
@@ -1146,12 +1155,28 @@ xvfb-run -s "-screen 0 1600x900x24" godot --path . --rendering-method gl_compati
     -s res://tools/capture_screens.gd
 ```
 
+## Dev notes (development builds only)
+
+While play-testing from the editor (or any run from source), **F12** grabs the
+frame on screen, pauses the game and opens a small note panel with the
+screenshot. Enter or Send saves `.devnotes/<timestamp>.png` + `.json` (the
+note, scene, location, player position and velocity, version, git commit,
+recent engine errors); Esc closes it and the game carries on. Then, in
+Claude Code in this folder, `/devnotes` fixes each new note with one commit
+per note (or `/loop 3m /devnotes` to keep watching while you play).
+
+The panel lives in `dev/` (excluded from every export preset, checked on the
+exported pack by `run_checks.sh`), F12 is not in the Input Map (so it is not
+rebindable and never listed in the controls panel), and `.devnotes/` is
+git-ignored.
+
 ## Layout
 
 ```text
 data/                  data, not code: catalog/ (parts), blueprints/ (templates),
                        weapons/, bodies/ (Earth, Moon), locations/ (map),
                        earth/ and moon/ (surface maps), ships/ (test fixture)
+dev/                   development-only tools (F12 dev notes); never exported
 docs/                  GAME_DESIGN (source-of-truth spec), ARCHITECTURE, ROADMAP,
                        screenshots/ (README images)
 scenes/                main (flight), shipyard, ships, ui
@@ -1168,3 +1193,18 @@ tools/                 run_checks.sh, bench_sim.gd, bench_hull.gd, capture_scree
 ```
 
 Also: [`CHANGELOG.md`](CHANGELOG.md), [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md).
+
+## Stack
+
+- Godot 4, GDScript
+- Unit tests in `tests/unit/` (celestial mechanics, locations and more)
+- Audio from the attributed packs listed in `data/ATTRIBUTION.md`
+
+<!-- tbj:license:start · managed by tbj-brand — edits inside are overwritten -->
+## License
+
+This project is dual licensed.
+
+- **Community Edition** — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
+- **Commercial License** — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+<!-- tbj:license:end -->

@@ -6,3 +6,9 @@
 *.tmp
 # Exports
 /build/
+# The commit shown in the main menu, written by tools/run_checks.sh
+/build_commit.txt
+# Google Drive / Windows folder metadata, never commit
+desktop.ini
+# In-game dev notes (F12, development builds only): screenshots + notes
+.devnotes/
