@@ -17,6 +17,9 @@ const LABEL_W := 240.0
 var pauses := false
 ## Whose stats and save the menu shows (set by the scene; may be null).
 var profile: PlayerProfile
+## What leaving for the main menu would lose or end, "" = nothing (set by the
+## scene). It is shown first; a second press leaves.
+var leave_warning := Callable()
 var tabs: TabContainer
 var controls: ControlsPanel
 var status: Label
@@ -29,6 +32,10 @@ var _changelog: RichTextLabel
 var _save_label: RichTextLabel
 var _stats_label: RichTextLabel
 var _licences: Label
+var _resume: Button
+var _main_menu: Button
+var _quit: Button
+var _leave_asked := false
 
 
 ## A menu on its own canvas layer above everything in `parent`.
@@ -79,6 +86,7 @@ func _ready() -> void:
 	var resume := _button("Resume  [Esc]", close, CyberTheme.CYAN, true)
 	resume.name = "Resume"
 	head.add_child(resume)
+	_resume = resume
 	tabs = TabContainer.new()
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(tabs)
@@ -99,9 +107,13 @@ func _ready() -> void:
 	status.add_theme_color_override("font_color", CyberTheme.TEXT_DIM)
 	foot.add_child(status)
 	foot.add_child(_button("Dev support ↗", open_dev_support, CyberTheme.AMBER))
+	_main_menu = _button("Main menu", leave_to_menu, CyberTheme.AMBER)
+	_main_menu.name = "MainMenu"
+	foot.add_child(_main_menu)
 	var quit := _button("Quit to desktop", quit_game, CyberTheme.RED)
 	quit.name = "Quit"
 	foot.add_child(quit)
+	_quit = quit
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -126,6 +138,7 @@ func open() -> void:
 	_sync_controls()
 	_refresh_tab()
 	status.text = ""
+	_leave_asked = false
 	if pauses:
 		_was_paused = get_tree().paused
 		get_tree().paused = true
@@ -160,6 +173,26 @@ func quit_game() -> void:
 	get_tree().paused = false
 	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 	get_tree().quit()
+
+
+## Opened from the main menu there is no game to resume or leave.
+func at_main_menu() -> void:
+	_resume.text = "Back  [Esc]"
+	_main_menu.visible = false
+	_quit.visible = false
+
+
+## To the main menu, ending a sortie the way quitting does.
+func leave_to_menu() -> void:
+	var warning: String = leave_warning.call() if leave_warning.is_valid() else ""
+	if warning != "" and not _leave_asked:
+		_leave_asked = true
+		status.text = warning + " Press Main menu again to leave."
+		return
+	close()
+	get_tree().paused = false
+	get_parent().get_parent().propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+	get_tree().change_scene_to_file(MainMenu.SCENE)
 
 
 # --- Pages ---------------------------------------------------------------------

@@ -150,6 +150,8 @@ func _ready() -> void:
 	launch_button.custom_minimum_size = Vector2(200, 34)
 	launch_button.clip_text = true
 	settings = SettingsMenu.attach(self, false)
+	settings.leave_warning = func() -> String:
+		return "Design changes you have not launched or saved will be lost." if editor.can_undo() else ""
 	debrief = DebriefPanel.new()
 	debrief.name = "Debrief"
 	add_child(debrief)

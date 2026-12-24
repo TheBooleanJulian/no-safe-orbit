@@ -1199,6 +1199,8 @@ burns; nothing fires with empty tanks. Δv left = Isp_main · g₀ · ln(m / m_d
 - `tests/smoke/smoke_boarding.gd` — the Milestone 5 exit test: docking
   refused out of tolerance, a live target tearing free, then seal, board,
   capture and salvage, with simulated time sped up while waiting.
+- `tests/smoke/smoke_menu.gd` — logo → main menu → new game → back → station,
+  and starting over with a copy of the old save.
 - Smoke tests have a watchdog (120–180 s) so a script error fails the run
   instead of hanging it, and use a throwaway profile path.
 - `tools/run_checks.sh` — runs everything, exports a `.pck` with the Windows

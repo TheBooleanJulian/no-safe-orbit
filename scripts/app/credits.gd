@@ -29,6 +29,13 @@ static func version() -> String:
 	return str(ProjectSettings.get_setting("application/config/version", ""))
 
 
+## The version and, when known, the commit: `0.18.0 (abc1234)`. The checks
+## write build_commit.txt before they pack the game; it is not in git.
+static func build() -> String:
+	var commit := FileAccess.get_file_as_string("res://build_commit.txt").strip_edges() if FileAccess.file_exists("res://build_commit.txt") else ""
+	return version() if commit == "" else "%s (%s)" % [version(), commit]
+
+
 ## The short credits: title, version, publisher, data sources, the engine.
 static func summary() -> String:
 	var lines := PackedStringArray()

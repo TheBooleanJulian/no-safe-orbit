@@ -11,6 +11,14 @@ sits under [Unreleased]. `application/config/version` in `project.godot`
 ## [Unreleased]
 
 ### Added
+- **Main menu**: the game opens with the TheBooleanJulian logo (any key skips
+  it), then Continue (the station), Quick sortie, New game, Settings, News,
+  Credits and Quit. It shows the save, the version and the commit.
+- **Main menu button in the settings menu (Esc)**, in flight and at the
+  station. It says first what leaving ends or loses; a sortie docks the ship
+  as quitting does.
+- **New game** over a saved one asks first and copies the old save to the
+  backups folder.
 - **Dev notes (development builds only)**: F12 grabs the frame, pauses and
   opens a note panel; Send saves `.devnotes/<id>.png` + `.json` (note,
   scene, location, player state, version, git commit, recent errors) for

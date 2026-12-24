@@ -24,6 +24,8 @@ mouse aim. See [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Screenshots
 
+![The main menu: the frigate under thrust over Earth](docs/screenshots/menu.jpg)
+
 | | |
 |---|---|
 | ![Flight HUD in a 400 km orbit, a contact 2.5 km out](docs/screenshots/flight.jpg) | ![Gunnery: the hit cam replays a round through the enemy hull](docs/screenshots/gunnery.jpg) |
@@ -166,6 +168,11 @@ Open the folder in Godot 4.7.2 and press F5, or from a terminal:
 ```bash
 godot --path .
 ```
+
+The game opens with the logo and the main menu (`scenes/menu/`). To go straight
+to flight, run `godot --path . res://scenes/main/main.tscn`. The menu's backdrop
+is drawn from the game by `tools/capture_menu.gd`. `addons/tbj_splash/` is a copy
+from `thebooleanjulian-games/splash`: change it there, not here.
 
 The interface is laid out for 1600 × 900 and scales with the window (down
 to the Steam Deck's 1280 × 800, up to 4K). F11 switches fullscreen and is
@@ -1119,8 +1126,9 @@ repair and refit → relaunch), boarding (`smoke_boarding.gd`) and the air
 wing (`smoke_wing.gd`), a three-ship encounter (`smoke_encounter.gd`:
 selection, roles, salvos, salvaging a non-lead contact, policy, manual
 override), artifact surveys (`smoke_survey.gd`: the ISS, Voyager 1 about
-the Sun), a 600-frame boot of the main scene, a `.pck`
-export and a boot from it, and a check that the exported pack has no
+the Sun), the logo and main menu (`smoke_menu.gd`: new game, back to the menu,
+continue, starting over), a 600-frame boot of the main scene, a `.pck`
+export and boots from it to the menu and to flight, and a check that the exported pack has no
 development-only files (`tools/check_pck_excludes.gd`). Smoke tests use a throwaway profile, never your
 save. The script fails on any test failure **and** on any Godot `ERROR:` /
 `SCRIPT ERROR` in the logs. Logs: `build/check-logs/`.

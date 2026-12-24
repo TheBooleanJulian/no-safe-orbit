@@ -225,6 +225,8 @@ func _ready() -> void:
 	GameSettings.apply(get_tree())
 	attach_dev_notes(get_tree())
 	settings = SettingsMenu.attach(self, true)
+	settings.leave_warning = func() -> String:
+		return "" if _sortie_closed else "This ends the sortie: the ship docks as it is."
 	gangways.name = "Gangways"
 	add_child(gangways)
 	add_child(terrain_view)
